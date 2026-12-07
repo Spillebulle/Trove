@@ -1321,7 +1321,7 @@ class EpicAdapter(BaseAdapter):
                     "process your request\" message)." + _net_note(net_errors)
                     + " If a request to one of Epic's `.ol.epicgames.com` hosts "
                     "failed to connect, it is the container's networking - most "
-                    "likely IPv6; see the README.",
+                    "likely IPv6; see docs/signing-in.md.",
                     await self._shot(page, offer, "checkout-error"),
                 )
 

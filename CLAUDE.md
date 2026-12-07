@@ -349,9 +349,9 @@ IndieGala's is its 32px favicon - a disc with "IG" cut out - redrawn as circles
 and arcs. A mark may therefore carry its own `viewBox` and `evenOdd`.
 
 **The README banner is the family's, not this app's** (§17.4): `docs/images/
-banner.png` and `banner-paper.png`, 1354 x 461 on the theme's backdrop, mark
-and wordmark small in the middle with a wide margin, `<picture>` at width 560 -
-the same file size and layout as Umber, Tally, Muster and HomeLab. Trove used
+banner.png` and `banner-paper.png`, the one fixed size every repository uses
+(2400 x 500, `<picture>` at width 800), drawn by `Design-Principles/banner.py`
+from `docs/brand/mark.svg` rendered to 512 px, not by `tools/brand_render.py`. Trove used
 to ship a tight transparent lockup instead, which read as a stray image rather
 than a banner. `tools/brand_render.py` composes both (and the icons and the OG
 card) in real Chrome with the app's own Archivo. One trap: Chrome antialiases

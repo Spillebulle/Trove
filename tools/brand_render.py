@@ -18,10 +18,8 @@ ORCHID = "#AA85C5"
 INK_DARK = "#17181B"   # wordmark on light backgrounds
 INK_LIGHT = "#F3F1EC"  # wordmark on dark backgrounds
 
-# The README banner (style guide 17.4): 1354 x 461 on the theme's backdrop,
-# the same size every app in the family uses, with the lockup small in the
-# middle of it. The margin is the design - a lockup cropped to its own edges
-# reads as a stray image; the ground is what makes it a banner.
+# Retired: the README banner is drawn by Design-Principles/banner.py (17.4).
+# These constants are kept only for banner() below, which nothing calls.
 BANNER_W, BANNER_H = 1354, 461
 BANNER_MARK = 150      # mark side, ~1/3 of the height, matching Umber's
 BACKDROP_DARK = "#0D0E10"   # --backdrop, dark theme
@@ -155,12 +153,9 @@ with sync_playwright() as p:
     page1 = b.new_page(device_scale_factor=1)
     render(page1, og_card(), BRAND / "og.png", 1200, 630, scale=1, omit_bg=False)
 
-    # The README banner at exact 1354 x 461, both grounds, no transparency.
-    IMAGES.mkdir(parents=True, exist_ok=True)
-    render(page1, banner(BACKDROP_DARK, INK_ON_DARK), IMAGES / "banner.png",
-           BANNER_W, BANNER_H, scale=1, omit_bg=False)
-    render(page1, banner(BACKDROP_PAPER, INK_ON_PAPER), IMAGES / "banner-paper.png",
-           BANNER_W, BANNER_H, scale=1, omit_bg=False)
+    # The README banner is no longer drawn here: every repository's banner is
+    # one fixed size (STYLE-GUIDE 17.4), drawn by Design-Principles/banner.py
+    # from docs/brand/mark.svg rendered to 512 px.
 
     # App icons at exact pixel sizes (scale 1).
     for px, out in [(180, PUBLIC / "apple-touch-icon.png"),
