@@ -36,3 +36,4 @@ backend/app/static/
 
 # tsc -b writes this build cache next to the config.
 tsconfig.tsbuildinfo
+build/

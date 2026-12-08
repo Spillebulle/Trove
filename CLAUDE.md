@@ -2523,3 +2523,5 @@ window. See the two paragraphs on it above.
   `schemas.Read` stamps UTC on the way out; new read models inherit it.
 - Returning a stored secret to the browser "because the form needs it". The
   webhook comes back as `__set__` and sending that back means "leave it alone".
+
+The Docker Hub description is written from `README.md` by `.github/workflows/dockerhub-description.yml` on every push to `main` that touches the README or its pictures (`tools/dockerhub_readme.py`, master copy in Design-Principles, turns the HTML into Markdown and fails on HTML it cannot turn). There is no hand-kept copy; the short description is the GitHub repository's. The token must be a Read/Write/Delete personal access token.
